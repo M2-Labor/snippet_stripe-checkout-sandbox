@@ -1,0 +1,2 @@
+stripe>=17.2
+pydantic>=2.0
