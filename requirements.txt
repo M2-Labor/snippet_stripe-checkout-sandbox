@@ -1,2 +1,2 @@
 stripe>=17.2
-pydantic>=2.0
+pydantic>=2.14.4
