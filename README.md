@@ -1,5 +1,7 @@
 # stripe-checkout-sandbox
 
+[![CI](https://github.com/M2-Labor/snippet_stripe-checkout-sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_stripe-checkout-sandbox/actions/workflows/ci.yml)
+
 Cria uma Stripe Checkout Session em modo de teste e valida o webhook de confirmação
 com assinatura.
 
