@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import os
 import sys
-from typing import Optional
 
 import stripe
 from pydantic import BaseModel, Field
@@ -32,7 +31,7 @@ def criar_checkout_session(req: CheckoutRequest) -> CheckoutResponse:
     """Cria uma Checkout Session e retorna ID + URL.
 
     Raises:
-        stripe.error.StripeError: Em falha de API (chave inválida, valor inválido, etc.).
+        stripe.StripeError: Em falha de API (chave inválida, valor inválido, etc.).
     """
     stripe.api_key = os.environ["STRIPE_SECRET_KEY"]
     domain = os.environ.get("DOMAIN", "http://localhost:8000")
@@ -54,6 +53,9 @@ def criar_checkout_session(req: CheckoutRequest) -> CheckoutResponse:
         success_url=f"{domain}/success?session_id={{CHECKOUT_SESSION_ID}}",
         cancel_url=f"{domain}/cancel",
     )
+
+    if not session.url:
+        raise ValueError("Stripe não retornou a URL da Checkout Session")
 
     return CheckoutResponse(
         session_id=session.id,

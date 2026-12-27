@@ -29,7 +29,7 @@ class StripeWebhookHandler(BaseHTTPRequestHandler):
 
         try:
             event = stripe.Webhook.construct_event(raw, sig_header, secret)
-        except stripe.error.SignatureVerificationError:
+        except stripe.SignatureVerificationError:
             print("[ERRO] assinatura inválida", flush=True)
             self._responder(401, {"erro": "assinatura inválida"})
             return
