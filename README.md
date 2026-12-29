@@ -30,6 +30,15 @@ Preencha `.env` com:
 
 ### 1. Criar uma Checkout Session
 
+Modo automático (cria `.venv`, instala `requirements.txt` e roda):
+
+```bash
+export STRIPE_SECRET_KEY="sk_test_..."
+python run.py
+```
+
+Ou manual:
+
 ```bash
 export STRIPE_SECRET_KEY="sk_test_..."
 python checkout_session.py

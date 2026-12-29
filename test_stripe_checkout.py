@@ -1,4 +1,4 @@
-"""Testes offline do snippet 08: receiver Stripe (HMAC sintética) e checkout mockado."""
+"""Testes offline do stripe-checkout-sandbox: receiver Stripe (HMAC sintética) e checkout mockado."""
 
 import hashlib
 import hmac
