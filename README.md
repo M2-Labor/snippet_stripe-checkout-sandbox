@@ -8,6 +8,13 @@ com assinatura.
 **Cobre o diferencial "Stripe, PayPal" da vaga.** O foco é o fluxo completo:
 criar sessão → redirecionar usuário → receber webhook assinado → confirmar pagamento.
 
+## Em 30 segundos
+
+- **Problema:** aceitar pagamento exige criar a sessão e confirmar o evento com segurança, não só redirecionar.
+- **Decisão:** usar Stripe Checkout em Test Mode e validar a assinatura do webhook antes de confirmar.
+- **Prova:** fluxo completo documentado + testes offline com assinatura HMAC sintética e checkout mockado.
+- **Limitação:** sem chave real, a demo/testes são simulados; não cobre PayPal (ver `webhook-hmac-validator` para o padrão de assinatura).
+
 ## Pré-requisito
 
 - Conta Stripe em **Test Mode** (gratuita, sem cartão)
